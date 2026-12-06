@@ -27,7 +27,8 @@ jobs:
       - name: Build SVGs
         run: python3 scripts/build.py
         env:
-          # Optional: add a PROFILE_TOKEN secret (classic PAT, read:user) to count private contributions too.
+          # Optional: add a PROFILE_TOKEN secret (classic PAT with repo + read:user) to count
+          # private contributions and private-repo languages. Private repo names are never shown.
           GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
 
       - name: Commit if changed
