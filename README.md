@@ -4,6 +4,8 @@
 
 <br>
 
+<a href="https://iamlucki.github.io"><code>open iamlucki.github.io</code></a>
+&nbsp;·&nbsp;
 <a href="https://github.com/iamlucki?tab=repositories"><code>cd ~/repos</code></a>
 &nbsp;·&nbsp;
 <a href="https://stackoverflow.com/users/12389999"><code>man stackoverflow</code></a>
