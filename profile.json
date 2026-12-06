@@ -1,0 +1,21 @@
+{
+  "login": "iamlucki",
+  "name": "lucki",
+  "host": "github",
+  "tagline": "full-stack developer",
+  "focus": [
+    ["mobile", "Flutter · Dart"],
+    ["backend", ".NET · C# · Laravel · PostgreSQL"],
+    ["web", "React · Next.js · TypeScript · Tailwind"]
+  ],
+  "toolbox": [
+    "csharp", "dotnet", "flutter", "dart", "react",
+    "nextjs", "typescript", "tailwind", "laravel", "php",
+    "postgres", "mysql", "mongodb", "docker", "aws"
+  ],
+  "caffeine": "takes about 30 minutes to kick in",
+  "caffeine_note": "just give me a moment please...",
+  "hide_languages": [],
+  "max_languages": 6,
+  "max_repos": 4
+}

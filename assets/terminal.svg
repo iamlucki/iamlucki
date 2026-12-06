@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 437" width="840" height="437" role="img" aria-label="Terminal session. whoami: lucki, full-stack developer. Focus: mobile: Flutter · Dart; backend: .NET · C# · Laravel · PostgreSQL; web: React · Next.js · TypeScript · Tailwind. Toolbox: csharp, dotnet, flutter, dart, react, nextjs, typescript, tailwind, laravel, php, postgres, mysql, mongodb, docker, aws. caffeine.service takes about 30 minutes to kick in.">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:14px;fill:#c9d1d9;white-space:pre}
+.d{fill:#6b7888}.g{fill:#56d364}.c{fill:#39c5cf}.b{fill:#6cb6ff}
+.a{fill:#e3b341}.m{fill:#d2a8ff}.w{fill:#f0f6fc;font-weight:600}
+.ttl{fill:#6b7888;font-size:12px}
+.o{opacity:0;animation:show .18s ease-out forwards}
+.cur{opacity:0}
+.blink{animation:blink 1.1s steps(1) infinite}
+.fill{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.06)}
+@keyframes show{to{opacity:1}}
+@keyframes hide{to{opacity:0}}
+@keyframes type{to{transform:translateX(var(--w))}}
+@keyframes cur{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes brew{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important}
+.o{opacity:1}.cover,.cur,.pre{display:none}.fill{transform:none}
+}
+</style>
+<rect x=".5" y=".5" width="839" height="436" rx="10" fill="#0a0e14" stroke="#232c38"/>
+<path d="M.5 38V10.5a10 10 0 0 1 10-10h819a10 10 0 0 1 10 10V38z" fill="#10151c" stroke="#232c38"/>
+<circle cx="22" cy="19" r="5.5" fill="#ff5f57"/><circle cx="41" cy="19" r="5.5" fill="#febc2e"/><circle cx="60" cy="19" r="5.5" fill="#28c840"/>
+<text x="420.0" y="23.5" text-anchor="middle" class="ttl">lucki@github: ~</text>
+<g class="o" style="animation-delay:0.50s"><text x="24.0" y="68" class="g" textLength="100.8">lucki@github</text><text x="124.8" y="68" class="d" textLength="8.4">:</text><text x="133.2" y="68" class="b" textLength="8.4">~</text><text x="141.6" y="68" class="d" textLength="8.4">$</text></g>
+<text x="158.4" y="68" class="w" textLength="50.4">whoami</text>
+<g style="--w:50.4px;animation:type 0.3s steps(6,end) 0.80s forwards"><rect class="cover" x="158.4" y="52" width="54.4" height="22" fill="#0a0e14" style="animation:hide .01s linear 1.10s forwards"/><rect class="cur" x="158.4" y="55" width="8.4" height="17" fill="#c9d1d9" style="animation:cur 0.85s linear 0.50s forwards"/></g>
+<g class="o" style="animation-delay:1.45s"><text x="24.0" y="91" class="g" textLength="42.0">lucki</text><text x="74.4" y="91" class="d" textLength="184.8">· full-stack developer</text></g>
+<g class="o" style="animation-delay:1.79s"><text x="24.0" y="126" class="g" textLength="100.8">lucki@github</text><text x="124.8" y="126" class="d" textLength="8.4">:</text><text x="133.2" y="126" class="b" textLength="8.4">~</text><text x="141.6" y="126" class="d" textLength="8.4">$</text></g>
+<text x="158.4" y="126" class="w" textLength="109.2">cat focus.txt</text>
+<g style="--w:109.2px;animation:type 0.65s steps(13,end) 2.09s forwards"><rect class="cover" x="158.4" y="110" width="113.2" height="22" fill="#0a0e14" style="animation:hide .01s linear 2.74s forwards"/><rect class="cur" x="158.4" y="113" width="8.4" height="17" fill="#c9d1d9" style="animation:cur 1.20s linear 1.79s forwards"/></g>
+<g class="o" style="animation-delay:3.09s"><text x="24.0" y="149" class="d" textLength="8.4">›</text><text x="40.8" y="149" class="c" textLength="50.4">mobile</text><text x="124.8" y="149" textLength="117.6">Flutter · Dart</text></g>
+<g class="o" style="animation-delay:3.18s"><text x="24.0" y="172" class="d" textLength="8.4">›</text><text x="40.8" y="172" class="c" textLength="58.8">backend</text><text x="124.8" y="172" textLength="268.8">.NET · C# · Laravel · PostgreSQL</text></g>
+<g class="o" style="animation-delay:3.27s"><text x="24.0" y="195" class="d" textLength="8.4">›</text><text x="40.8" y="195" class="c" textLength="25.2">web</text><text x="124.8" y="195" textLength="327.6">React · Next.js · TypeScript · Tailwind</text></g>
+<g class="o" style="animation-delay:3.61s"><text x="24.0" y="230" class="g" textLength="100.8">lucki@github</text><text x="124.8" y="230" class="d" textLength="8.4">:</text><text x="133.2" y="230" class="b" textLength="8.4">~</text><text x="141.6" y="230" class="d" textLength="8.4">$</text></g>
+<text x="158.4" y="230" class="w" textLength="100.8">ls ~/toolbox</text>
+<g style="--w:100.8px;animation:type 0.6s steps(12,end) 3.91s forwards"><rect class="cover" x="158.4" y="214" width="104.8" height="22" fill="#0a0e14" style="animation:hide .01s linear 4.51s forwards"/><rect class="cur" x="158.4" y="217" width="8.4" height="17" fill="#c9d1d9" style="animation:cur 1.15s linear 3.61s forwards"/></g>
+<g class="o" style="animation-delay:4.86s"><text x="24.0" y="253" class="b" textLength="50.4">csharp</text><text x="150.0" y="253" class="c" textLength="50.4">dotnet</text><text x="276.0" y="253" class="m" textLength="58.8">flutter</text><text x="402.0" y="253" class="g" textLength="33.6">dart</text><text x="528.0" y="253" class="a" textLength="42.0">react</text></g>
+<g class="o" style="animation-delay:4.95s"><text x="24.0" y="276" class="c" textLength="50.4">nextjs</text><text x="150.0" y="276" class="m" textLength="84.0">typescript</text><text x="276.0" y="276" class="g" textLength="67.2">tailwind</text><text x="402.0" y="276" class="a" textLength="58.8">laravel</text><text x="528.0" y="276" class="b" textLength="25.2">php</text></g>
+<g class="o" style="animation-delay:5.04s"><text x="24.0" y="299" class="m" textLength="67.2">postgres</text><text x="150.0" y="299" class="g" textLength="42.0">mysql</text><text x="276.0" y="299" class="a" textLength="58.8">mongodb</text><text x="402.0" y="299" class="b" textLength="50.4">docker</text><text x="528.0" y="299" class="c" textLength="25.2">aws</text></g>
+<g class="o" style="animation-delay:5.38s"><text x="24.0" y="334" class="g" textLength="100.8">lucki@github</text><text x="124.8" y="334" class="d" textLength="8.4">:</text><text x="133.2" y="334" class="b" textLength="8.4">~</text><text x="141.6" y="334" class="d" textLength="8.4">$</text></g>
+<text x="158.4" y="334" class="w" textLength="210.0">systemctl status caffeine</text>
+<g style="--w:210.0px;animation:type 1.25s steps(25,end) 5.68s forwards"><rect class="cover" x="158.4" y="318" width="214.0" height="22" fill="#0a0e14" style="animation:hide .01s linear 6.93s forwards"/><rect class="cur" x="158.4" y="321" width="8.4" height="17" fill="#c9d1d9" style="animation:cur 1.80s linear 5.38s forwards"/></g>
+<g class="o" style="animation-delay:7.28s"><g class="pre" style="animation:hide .25s linear 11.68s forwards"><circle cx="28.2" cy="352" r="4.2" fill="#e3b341"/></g><g class="o" style="animation-delay:11.68s"><circle cx="28.2" cy="352" r="4.2" fill="#56d364"/></g><text x="40.8" y="357" class="w" textLength="134.4">caffeine.service</text><text x="183.6" y="357" class="d" textLength="294.0">- takes about 30 minutes to kick in</text></g>
+<g class="o" style="animation-delay:7.37s"><rect x="40.8" y="368" width="235.2" height="13" rx="2" fill="#1b2330"/><rect class="fill" x="40.8" y="368" width="235.2" height="13" rx="2" fill="#e3b341" style="animation:brew 4.0s cubic-bezier(.45,.05,.3,1) 7.68s forwards"/><g class="pre" style="animation:hide .25s linear 11.68s forwards"><text x="292.8" y="380" class="a" textLength="336.0">brewing… just give me a moment please...</text></g><g class="o" style="animation-delay:11.68s"><text x="292.8" y="380" class="g" textLength="134.4">active (running)</text><text x="435.6" y="380" class="d" textLength="109.2">ok, ready now</text></g></g>
+<g class="o" style="animation-delay:12.43s"><text x="24.0" y="415" class="g" textLength="100.8">lucki@github</text><text x="124.8" y="415" class="d" textLength="8.4">:</text><text x="133.2" y="415" class="b" textLength="8.4">~</text><text x="141.6" y="415" class="d" textLength="8.4">$</text><rect class="blink" x="158.4" y="402" width="8.4" height="17" fill="#c9d1d9"/></g>
+</svg>
