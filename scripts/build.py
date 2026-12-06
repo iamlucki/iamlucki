@@ -183,6 +183,14 @@ query($login: String!) {
       nodes {
         name description stargazerCount pushedAt
         primaryLanguage { name }
+      }
+    }
+    # Everything the token can see: public only with the default workflow token,
+    # private too with PROFILE_TOKEN. Used for language totals only, never for names.
+    code: repositories(first: 100, ownerAffiliations: OWNER, isFork: false,
+                       orderBy: {field: PUSHED_AT, direction: DESC}) {
+      nodes {
+        name
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name color } }
         }
