@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 449" width="840" height="449" role="img" aria-label="GitHub stats for iamlucki: 2 public repos, 0 stars, 1 followers, 26 contributions in the last 12 months. Top languages: HTML 100%.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 449" width="840" height="449" role="img" aria-label="GitHub stats for iamlucki: 2 public repos, 0 stars, 1 followers, 28 contributions in the last 12 months. Top languages: HTML 100%.">
 <style>
 text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:14px;fill:#c9d1d9;white-space:pre}
 .d{fill:#6b7888}.g{fill:#56d364}.c{fill:#39c5cf}.b{fill:#6cb6ff}
@@ -27,7 +27,7 @@ text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberatio
 <text x="24.0" y="91" class="d" textLength="42.0">repos</text><text x="24.0" y="114" class="g" textLength="8.4">2</text>
 <text x="158.4" y="91" class="d" textLength="42.0">stars</text><text x="158.4" y="114" class="g" textLength="8.4">0</text>
 <text x="292.8" y="91" class="d" textLength="75.6">followers</text><text x="292.8" y="114" class="g" textLength="8.4">1</text>
-<text x="427.2" y="91" class="d" textLength="243.6">contributions, last 12 months</text><text x="427.2" y="114" class="g" textLength="16.8">26</text>
+<text x="427.2" y="91" class="d" textLength="243.6">contributions, last 12 months</text><text x="427.2" y="114" class="g" textLength="16.8">28</text>
 <text x="24.0" y="149" class="g" textLength="100.8">lucki@github</text><text x="124.8" y="149" class="d" textLength="8.4">:</text><text x="133.2" y="149" class="b" textLength="8.4">~</text><text x="141.6" y="149" class="d" textLength="8.4">$</text><text x="158.4" y="149" class="w" textLength="268.8">git heatmap --since '1 year ago'</text>
 <text x="24" y="176" class="d" style="font-size:11px">Dec</text>
 <g class="o" style="animation-delay:0.00s"><rect x="24" y="184" width="11" height="11" rx="2" fill="#141b24"/><rect x="24" y="198" width="11" height="11" rx="2" fill="#141b24"/><rect x="24" y="212" width="11" height="11" rx="2" fill="#141b24"/><rect x="24" y="226" width="11" height="11" rx="2" fill="#141b24"/><rect x="24" y="240" width="11" height="11" rx="2" fill="#141b24"/><rect x="24" y="254" width="11" height="11" rx="2" fill="#141b24"/><rect x="24" y="268" width="11" height="11" rx="2" fill="#141b24"/></g>
@@ -93,7 +93,7 @@ text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberatio
 <g class="o" style="animation-delay:0.88s"><rect x="710" y="184" width="11" height="11" rx="2" fill="#141b24"/><rect x="710" y="198" width="11" height="11" rx="2" fill="#141b24"/><rect x="710" y="212" width="11" height="11" rx="2" fill="#141b24"/><rect x="710" y="226" width="11" height="11" rx="2" fill="#141b24"/><rect x="710" y="240" width="11" height="11" rx="2" fill="#141b24"/><rect x="710" y="254" width="11" height="11" rx="2" fill="#141b24"/><rect x="710" y="268" width="11" height="11" rx="2" fill="#141b24"/></g>
 <g class="o" style="animation-delay:0.90s"><rect x="724" y="184" width="11" height="11" rx="2" fill="#141b24"/><rect x="724" y="198" width="11" height="11" rx="2" fill="#141b24"/><rect x="724" y="212" width="11" height="11" rx="2" fill="#141b24"/><rect x="724" y="226" width="11" height="11" rx="2" fill="#141b24"/><rect x="724" y="240" width="11" height="11" rx="2" fill="#141b24"/><rect x="724" y="254" width="11" height="11" rx="2" fill="#141b24"/><rect x="724" y="268" width="11" height="11" rx="2" fill="#141b24"/></g>
 <g class="o" style="animation-delay:0.92s"><rect x="738" y="184" width="11" height="11" rx="2" fill="#141b24"/><rect x="738" y="198" width="11" height="11" rx="2" fill="#141b24"/><rect x="738" y="212" width="11" height="11" rx="2" fill="#141b24"/><rect x="738" y="226" width="11" height="11" rx="2" fill="#141b24"/><rect x="738" y="240" width="11" height="11" rx="2" fill="#141b24"/><rect x="738" y="254" width="11" height="11" rx="2" fill="#39d353"/><rect x="738" y="268" width="11" height="11" rx="2" fill="#26a641"/></g>
-<g class="o" style="animation-delay:0.94s"><rect x="752" y="184" width="11" height="11" rx="2" fill="#006d32"/></g>
+<g class="o" style="animation-delay:0.94s"><rect x="752" y="184" width="11" height="11" rx="2" fill="#26a641"/></g>
 <text x="24.0" y="311" class="g" textLength="100.8">lucki@github</text><text x="124.8" y="311" class="d" textLength="8.4">:</text><text x="133.2" y="311" class="b" textLength="8.4">~</text><text x="141.6" y="311" class="d" textLength="8.4">$</text><text x="158.4" y="311" class="w" textLength="218.4">tokei ~/repos --sort bytes</text>
 <text x="24.0" y="334" textLength="33.6">HTML</text>
 <rect x="141.6" y="323" width="386.4" height="11" rx="2" fill="#141b24"/>
