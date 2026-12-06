@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 650" width="840" height="650" role="img" aria-label="Blueprint of lucki, full-stack developer, as an exploded stack of layers. A, mobile: Flutter, Dart. B, web: React, Next.js, TypeScript, Tailwind. C, api: .NET, C#, Laravel. D, data: PostgreSQL, MySQL, MongoDB. E, ops: Docker, AWS, Linux. Power: caffeine, takes about 30 minutes to warm up.">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;fill:#dbe9f6;white-space:pre}
+.s{fill:#a9c3dc}.y{fill:#ffd166}.b{font-weight:600}
+.ln{fill:none;stroke:#dbe9f6;stroke-width:1.5}
+.o{opacity:0;animation:show .35s ease-out forwards}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}
+.grow{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);animation:grow .4s ease-out forwards}
+.pull{animation:pull .5s cubic-bezier(.3,.7,.2,1) forwards}
+.fill{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.06)}
+@keyframes show{to{opacity:1}}
+@keyframes hide{to{opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes pull{to{transform:translateX(40px)}}
+@keyframes brew{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important}
+.o{opacity:1}.draw{stroke-dashoffset:0}.grow,.fill{transform:none}
+.pull{transform:translateX(40px)}.pre{display:none}
+}
+</style>
+<defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#dbe9f6" stroke-opacity=".13"/></pattern></defs>
+<rect width="840" height="650" rx="6" fill="#0f4c81"/>
+<rect width="840" height="650" rx="6" fill="url(#g)"/>
+<rect x="8" y="8" width="824" height="634" class="ln" stroke-width="2"/>
+<g transform="translate(40 150) scale(1.45)"><path class="draw" style="animation-delay:0.20s" transform="translate(0 0)" d="M0-80V-8q0 8 8 8" fill="none" stroke="#dbe9f6" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path class="draw" style="animation-delay:0.40s" transform="translate(26 0)" d="M0-44V-16a16 16 0 0 0 16 16h4a16 16 0 0 0 16-16V-44M36-44V0" fill="none" stroke="#dbe9f6" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path class="draw" style="animation-delay:0.60s" transform="translate(84 0)" d="M36-36A20 22 0 1 0 36-8" fill="none" stroke="#dbe9f6" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path class="draw" style="animation-delay:0.80s" transform="translate(140 0)" d="M0-80V0M30-44L2-18M12-27L32 0" fill="none" stroke="#dbe9f6" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path class="draw" style="animation-delay:1.00s" transform="translate(192 0)" d="M0-44V0" fill="none" stroke="#dbe9f6" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle class="o" style="animation-delay:1.30s" cx="192" cy="-62" r="4" fill="#dbe9f6"/></g>
+<g class="o" style="animation-delay:1.40s"><text x="40.0" y="186" style="font-size:15px" textLength="315.0">full-stack developer, exploded view</text></g>
+<g class="o" style="animation-delay:1.50s"><rect x="496" y="34" width="316" height="112" fill="#0f4c81" class="ln" style="fill:#0f4c81"/><path d="M574 34v112" class="ln"/><text x="506.0" y="52" class="s" textLength="54.6">drawing</text><g transform="translate(584 52)"><text x="0.0" y="0" textLength="132.6">lucki, full stack</text></g><path d="M496 62h316" class="ln"/><text x="506.0" y="80" class="s" textLength="39.0">scale</text><g transform="translate(584 80)"><text x="0.0" y="0" textLength="39.0">1 : 1</text></g><path d="M496 90h316" class="ln"/><text x="506.0" y="108" class="s" textLength="39.0">power</text><g transform="translate(584 108)"><text x="0.0" y="0" textLength="62.4">caffeine</text><rect x="70.2" y="-10" width="70" height="11" rx="2" fill="#0f4c81" stroke="#dbe9f6"/><rect class="fill" x="70.2" y="-10" width="70" height="11" rx="2" fill="#ffd166" style="animation:brew 4.0s cubic-bezier(.45,.05,.3,1) 2.0s forwards"/><g class="pre" style="animation:hide .25s linear 6.0s forwards"><text x="150.2" y="0" class="s" textLength="78.0">warming up</text></g><g class="o" style="animation-delay:6.00s"><text x="150.2" y="0" class="y" textLength="54.6">running</text></g></g><path d="M496 118h316" class="ln"/><text x="506.0" y="136" class="s" textLength="54.6">live at</text><g transform="translate(584 136)"><text x="0.0" y="0" class="y" textLength="140.4">iamlucki.github.io</text></g></g>
+<path class="o" style="animation-delay:2.05s" d="M215 446L365 526L215 606L65 526Z" fill="#dbe9f6" fill-opacity="0.060"/><path class="draw" style="animation-delay:1.80s" d="M215 446L365 526L215 606L65 526Z" fill="none" stroke="#dbe9f6" stroke-width="1.6" stroke-linejoin="round" pathLength="1"/>
+<path class="o" style="animation-delay:2.30s" d="M215 392L365 472L215 552L65 472Z" fill="#dbe9f6" fill-opacity="0.085"/><path class="draw" style="animation-delay:2.05s" d="M215 392L365 472L215 552L65 472Z" fill="none" stroke="#dbe9f6" stroke-width="1.6" stroke-linejoin="round" pathLength="1"/>
+<path class="o" style="animation-delay:2.55s" d="M215 338L365 418L215 498L65 418Z" fill="#dbe9f6" fill-opacity="0.110"/><path class="draw" style="animation-delay:2.30s" d="M215 338L365 418L215 498L65 418Z" fill="none" stroke="#dbe9f6" stroke-width="1.6" stroke-linejoin="round" pathLength="1"/>
+<path class="o" style="animation-delay:2.80s" d="M215 284L365 364L215 444L65 364Z" fill="#dbe9f6" fill-opacity="0.135"/><path class="draw" style="animation-delay:2.55s" d="M215 284L365 364L215 444L65 364Z" fill="none" stroke="#dbe9f6" stroke-width="1.6" stroke-linejoin="round" pathLength="1"/>
+<g class="pull" style="animation-delay:3.05s"><path class="o" style="animation-delay:3.05s" d="M215 230L365 310L215 390L65 310Z" fill="#ffd166" fill-opacity="0.220"/><path class="draw" style="animation-delay:2.80s" d="M215 230L365 310L215 390L65 310Z" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-linejoin="round" pathLength="1"/></g>
+<g class="o" style="animation-delay:1.70s"><path class="ln" d="M30 230h16M30 606h16M38 230V370.0M38 466.0V606"/><text x="38" y="418.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 38 418.0)">full stack</text></g>
+<path class="grow" style="animation-delay:3.55s" d="M413 310H458" stroke="#ffd166" stroke-width="1.5"/><circle class="o" style="animation-delay:3.85s" cx="458" cy="310" r="3" fill="#ffd166"/>
+<g class="o" style="animation-delay:3.85s"><text x="470.0" y="308" class="y b" style="font-size:15px" textLength="81.0">A. mobile</text><text x="470.0" y="327" class="s" textLength="101.4">Flutter, Dart</text></g>
+<path class="grow" style="animation-delay:3.69s" d="M373 364H458" stroke="#dbe9f6" stroke-width="1.5"/><circle class="o" style="animation-delay:3.99s" cx="458" cy="364" r="3" fill="#dbe9f6"/>
+<g class="o" style="animation-delay:3.99s"><text x="470.0" y="362" class="b" style="font-size:15px" textLength="54.0">B. web</text><text x="470.0" y="381" class="s" textLength="280.8">React, Next.js, TypeScript, Tailwind</text></g>
+<path class="grow" style="animation-delay:3.83s" d="M373 418H458" stroke="#dbe9f6" stroke-width="1.5"/><circle class="o" style="animation-delay:4.13s" cx="458" cy="418" r="3" fill="#dbe9f6"/>
+<g class="o" style="animation-delay:4.13s"><text x="470.0" y="416" class="b" style="font-size:15px" textLength="54.0">C. api</text><text x="470.0" y="435" class="s" textLength="132.6">.NET, C#, Laravel</text></g>
+<path class="grow" style="animation-delay:3.97s" d="M373 472H458" stroke="#dbe9f6" stroke-width="1.5"/><circle class="o" style="animation-delay:4.27s" cx="458" cy="472" r="3" fill="#dbe9f6"/>
+<g class="o" style="animation-delay:4.27s"><text x="470.0" y="470" class="b" style="font-size:15px" textLength="63.0">D. data</text><text x="470.0" y="489" class="s" textLength="202.8">PostgreSQL, MySQL, MongoDB</text></g>
+<path class="grow" style="animation-delay:4.11s" d="M373 526H458" stroke="#dbe9f6" stroke-width="1.5"/><circle class="o" style="animation-delay:4.41s" cx="458" cy="526" r="3" fill="#dbe9f6"/>
+<g class="o" style="animation-delay:4.41s"><text x="470.0" y="524" class="b" style="font-size:15px" textLength="54.0">E. ops</text><text x="470.0" y="543" class="s" textLength="140.4">Docker, AWS, Linux</text></g>
+<g class="o" style="animation-delay:4.65s"><text x="470.0" y="620" class="y" textLength="304.2">note: the layers pull apart on the site</text></g>
+</svg>

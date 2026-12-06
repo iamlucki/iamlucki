@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Builds the SVGs shown on the profile README.
+"""Draws the two blueprint sheets shown on the profile README.
 
-  assets/terminal.svg  animated terminal session, content from profile.json
-  assets/stats.svg     live numbers from the GitHub GraphQL API
+  assets/blueprint.svg  the stack as an exploded diagram, content from profile.json
+  assets/stats.svg      live numbers from the GitHub GraphQL API
 
 Standard library only, so the workflow needs no install step.
 
@@ -22,154 +22,163 @@ ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
 ASSETS = ROOT / "assets"
 
-# ---- geometry: everything sits on a fixed character grid -------------------
 W = 840            # viewBox width
-PAD = 24           # inner padding
-BAR = 38           # title bar height
-FS = 14            # font size
-CH = 8.4           # width of one character cell
-LH = 23            # line height
-GAP = 12           # extra space between command blocks
+PAD = 28           # inner margin
+FS = 13            # base font size
+CH = 7.8           # width of one character cell at the base size
 
-BG, BAR_BG, BORDER = "#0a0e14", "#10151c", "#232c38"
+PAPER, LINE, SOFT, MARK = "#0f4c81", "#dbe9f6", "#a9c3dc", "#ffd166"
 FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 
 STYLE = f"""
-text{{font-family:{FONT};font-size:{FS}px;fill:#c9d1d9;white-space:pre}}
-.d{{fill:#6b7888}}.g{{fill:#56d364}}.c{{fill:#39c5cf}}.b{{fill:#6cb6ff}}
-.a{{fill:#e3b341}}.m{{fill:#d2a8ff}}.w{{fill:#f0f6fc;font-weight:600}}
-.ttl{{fill:#6b7888;font-size:12px}}
-.o{{opacity:0;animation:show .18s ease-out forwards}}
-.cur{{opacity:0}}
-.blink{{animation:blink 1.1s steps(1) infinite}}
+text{{font-family:{FONT};font-size:{FS}px;fill:{LINE};white-space:pre}}
+.s{{fill:{SOFT}}}.y{{fill:{MARK}}}.b{{font-weight:600}}
+.ln{{fill:none;stroke:{LINE};stroke-width:1.5}}
+.o{{opacity:0;animation:show .35s ease-out forwards}}
+.draw{{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}}
+.grow{{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);animation:grow .4s ease-out forwards}}
+.pull{{animation:pull .5s cubic-bezier(.3,.7,.2,1) forwards}}
 .fill{{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.06)}}
 @keyframes show{{to{{opacity:1}}}}
 @keyframes hide{{to{{opacity:0}}}}
-@keyframes type{{to{{transform:translateX(var(--w))}}}}
-@keyframes cur{{0%,99%{{opacity:1}}100%{{opacity:0}}}}
-@keyframes blink{{50%{{opacity:0}}}}
+@keyframes draw{{to{{stroke-dashoffset:0}}}}
+@keyframes grow{{to{{transform:scaleX(1)}}}}
+@keyframes pull{{to{{transform:translateX(40px)}}}}
 @keyframes brew{{to{{transform:scaleX(1)}}}}
 @media (prefers-reduced-motion:reduce){{
 *{{animation:none!important}}
-.o{{opacity:1}}.cover,.cur,.pre{{display:none}}.fill{{transform:none}}
+.o{{opacity:1}}.draw{{stroke-dashoffset:0}}.grow,.fill{{transform:none}}
+.pull{{transform:translateX(40px)}}.pre{{display:none}}
 }}
 """
 
 
-def text(col, y, s, cls="", x0=PAD):
-    """One run of text pinned to the character grid (textLength keeps columns
-    aligned whatever monospace font the viewer ends up with)."""
+def text(x, y, s, cls="", size=FS):
+    """A run of text pinned to a fixed character width, so columns line up
+    whatever monospace font the viewer ends up with."""
     lead = len(s) - len(s.lstrip(" "))
     s = s.strip(" ")
     if not s:
         return ""
-    x = x0 + (col + lead) * CH
+    ch = CH * size / FS
     c = f' class="{cls}"' if cls else ""
-    return f'<text x="{x:.1f}" y="{y}"{c} textLength="{len(s) * CH:.1f}">{escape(s)}</text>'
+    fs = f' style="font-size:{size}px"' if size != FS else ""
+    return f'<text x="{x + lead * ch:.1f}" y="{y}"{c}{fs} textLength="{len(s) * ch:.1f}">{escape(s)}</text>'
 
 
-def window(title, body, height, label):
+def at(delay):
+    return f'style="animation-delay:{delay:.2f}s"'
+
+
+def sheet(body, height, label):
+    """Blue paper, a drafting grid and the border every drawing sheet has."""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" height="{height}" role="img" aria-label="{escape(label, {'"': '&quot;'})}">
 <style>{STYLE}</style>
-<rect x=".5" y=".5" width="{W - 1}" height="{height - 1}" rx="10" fill="{BG}" stroke="{BORDER}"/>
-<path d="M.5 {BAR}V10.5a10 10 0 0 1 10-10h{W - 21}a10 10 0 0 1 10 10V{BAR}z" fill="{BAR_BG}" stroke="{BORDER}"/>
-<circle cx="22" cy="19" r="5.5" fill="#ff5f57"/><circle cx="41" cy="19" r="5.5" fill="#febc2e"/><circle cx="60" cy="19" r="5.5" fill="#28c840"/>
-<text x="{W / 2}" y="23.5" text-anchor="middle" class="ttl">{escape(title)}</text>
+<defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="{LINE}" stroke-opacity=".13"/></pattern></defs>
+<rect width="{W}" height="{height}" rx="6" fill="{PAPER}"/>
+<rect width="{W}" height="{height}" rx="6" fill="url(#g)"/>
+<rect x="8" y="8" width="{W - 16}" height="{height - 16}" class="ln" stroke-width="2"/>
 {body}
 </svg>
 """
 
 
-def prompt(y):
-    """lucki@github:~$  -> returns (svg, column where the command starts)"""
-    who = f"{CFG['name']}@{CFG['host']}"
-    out = text(0, y, who, "g") + text(len(who), y, ":", "d")
-    out += text(len(who) + 1, y, "~", "b") + text(len(who) + 2, y, "$", "d")
-    return out, len(who) + 4
+def title_block(x, y, w, rows, key_w=78, row_h=28):
+    """rows: (key, svg for the value cell). The value svg is drawn at (0, 0) = the cell's text origin."""
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{row_h * len(rows)}" fill="{PAPER}" class="ln" style="fill:{PAPER}"/>',
+           f'<path d="M{x + key_w} {y}v{row_h * len(rows)}" class="ln"/>']
+    for i, (key, value) in enumerate(rows):
+        ty = y + i * row_h
+        if i:
+            out.append(f'<path d="M{x} {ty}h{w}" class="ln"/>')
+        out.append(text(x + 10, ty + 18, key, "s"))
+        out.append(f'<g transform="translate({x + key_w + 10} {ty + 18})">{value}</g>')
+    return "".join(out)
 
 
-# ---- terminal.svg ----------------------------------------------------------
-def build_terminal():
-    parts, y, t = [], BAR + 30, 0.5
+# ---- blueprint.svg ---------------------------------------------------------
+# "lucki" as single-stroke technical lettering: x offset, pen path (baseline at y=0).
+LETTERS = [
+    (0, "M0-80V-8q0 8 8 8"),
+    (26, "M0-44V-16a16 16 0 0 0 16 16h4a16 16 0 0 0 16-16V-44M36-44V0"),
+    (84, "M36-36A20 22 0 1 0 36-8"),
+    (140, "M0-80V0M30-44L2-18M12-27L32 0"),
+    (192, "M0-44V0"),
+]
 
-    def command(cmd):
-        """Types `cmd` out: a background-coloured cover slides off it one
-        character cell at a time, carrying the cursor with it."""
-        nonlocal y, t
-        p, col = prompt(y)
-        n, x = len(cmd), PAD + col * CH
-        dur = round(n * 0.05, 2)
-        parts.append(f'<g class="o" style="animation-delay:{t:.2f}s">{p}</g>')
-        parts.append(text(col, y, cmd, "w"))
-        parts.append(
-            f'<g style="--w:{n * CH:.1f}px;animation:type {dur}s steps({n},end) {t + .3:.2f}s forwards">'
-            f'<rect class="cover" x="{x:.1f}" y="{y - 16}" width="{n * CH + 4:.1f}" height="22" fill="{BG}" '
-            # belt and braces: some browsers stop one step short, so drop the cover once typing ends
-            f'style="animation:hide .01s linear {t + .3 + dur:.2f}s forwards"/>'
-            f'<rect class="cur" x="{x:.1f}" y="{y - 13}" width="{CH}" height="17" fill="#c9d1d9" '
-            f'style="animation:cur {dur + .55:.2f}s linear {t:.2f}s forwards"/></g>')
-        t += 0.3 + dur + 0.35
-        y += LH
 
-    def output(svg, step=0.09):
-        nonlocal y, t
-        parts.append(f'<g class="o" style="animation-delay:{t:.2f}s">{svg}</g>')
-        t += step
-        y += LH
+def build_blueprint():
+    parts = []
+    layers = CFG["layers"]
 
-    def gap():
-        nonlocal y, t
-        y += GAP
-        t += 0.25
+    # title, drawn stroke by stroke
+    tx, ty, scale = 40, 150, 1.45
+    pen = f'fill="none" stroke="{LINE}" stroke-width="{5 / scale:.2f}" stroke-linecap="round" stroke-linejoin="round" pathLength="1"'
+    letters = "".join(f'<path class="draw" {at(0.2 + i * 0.2)} transform="translate({x} 0)" d="{d}" {pen}/>'
+                      for i, (x, d) in enumerate(LETTERS))
+    dot = f'<circle class="o" {at(1.3)} cx="192" cy="-62" r="4" fill="{LINE}"/>'
+    parts.append(f'<g transform="translate({tx} {ty}) scale({scale})">{letters}{dot}</g>')
+    parts.append(f'<g class="o" {at(1.4)}>{text(tx, ty + 36, CFG["tagline"], "", 15)}</g>')
 
-    command("whoami")
-    output(text(0, y, CFG["name"], "g") + text(len(CFG["name"]) + 1, y, "· " + CFG["tagline"], "d"))
-    gap()
-
-    command("cat focus.txt")
-    for label, value in CFG["focus"]:
-        output(text(0, y, "›", "d") + text(2, y, label, "c") + text(12, y, value))
-    gap()
-
-    command("ls ~/toolbox")
-    per_row, col_w = 5, 15
-    classes = ["b", "c", "m", "g", "a"]
-    tools = CFG["toolbox"]
-    for r in range(0, len(tools), per_row):
-        row = "".join(text(i * col_w, y, name, classes[(r // per_row + i) % len(classes)])
-                      for i, name in enumerate(tools[r:r + per_row]))
-        output(row)
-    gap()
-
-    command("systemctl status caffeine")
-    unit = "caffeine.service"
-    dot = lambda fill: f'<circle cx="{PAD + CH / 2:.1f}" cy="{y - 5}" r="4.2" fill="{fill}"/>'
-    brew_at, brew_for = t + 0.4, 4.0
+    # title block with the caffeine gauge
+    brew_at, brew_for = 2.0, 4.0
     done = brew_at + brew_for
-    fade_out = f'style="animation:hide .25s linear {done:.2f}s forwards"'
-    fade_in = f'class="o" style="animation-delay:{done:.2f}s"'
-    output(f'<g class="pre" {fade_out}>{dot("#e3b341")}</g><g {fade_in}>{dot("#56d364")}</g>'
-           + text(2, y, unit, "w") + text(len(unit) + 3, y, "- " + CFG["caffeine"], "d"))
-    bar_x, bar_w = PAD + 2 * CH, 28 * CH
-    status_col = 2 + 28 + 2
-    output(
-        f'<rect x="{bar_x:.1f}" y="{y - 12}" width="{bar_w:.1f}" height="13" rx="2" fill="#1b2330"/>'
-        f'<rect class="fill" x="{bar_x:.1f}" y="{y - 12}" width="{bar_w:.1f}" height="13" rx="2" fill="#e3b341" '
-        f'style="animation:brew {brew_for}s cubic-bezier(.45,.05,.3,1) {brew_at:.2f}s forwards"/>'
-        f'<g class="pre" {fade_out}>{text(status_col, y, "brewing… " + CFG["caffeine_note"], "a")}</g>'
-        f'<g {fade_in}>{text(status_col, y, "active (running)", "g")}'
-        f'{text(status_col + 17, y, "ok, ready now", "d")}</g>')
-    t = done + 0.5
-    gap()
+    gauge = (f'<rect x="{9 * CH:.1f}" y="-10" width="70" height="11" rx="2" fill="{PAPER}" stroke="{LINE}"/>'
+             f'<rect class="fill" x="{9 * CH:.1f}" y="-10" width="70" height="11" rx="2" fill="{MARK}" '
+             f'style="animation:brew {brew_for}s cubic-bezier(.45,.05,.3,1) {brew_at}s forwards"/>'
+             f'<g class="pre" style="animation:hide .25s linear {done}s forwards">{text(9 * CH + 80, 0, "warming up", "s")}</g>'
+             f'<g class="o" {at(done)}>{text(9 * CH + 80, 0, "running", "y")}</g>')
+    block = title_block(W - PAD - 316, PAD + 6, 316, [
+        ("drawing", text(0, 0, f'{CFG["name"]}, full stack')),
+        ("scale", text(0, 0, "1 : 1")),
+        ("power", text(0, 0, "caffeine") + gauge),
+        ("live at", text(0, 0, CFG["site"], "y")),
+    ])
+    parts.append(f'<g class="o" {at(1.5)}>{block}</g>')
 
-    p, col = prompt(y)
-    parts.append(f'<g class="o" style="animation-delay:{t:.2f}s">{p}'
-                 f'<rect class="blink" x="{PAD + col * CH:.1f}" y="{y - 13}" width="{CH}" height="17" fill="#c9d1d9"/></g>')
+    # the exploded stack: isometric plates, bottom one first so upper plates overlap it
+    cx, a, b, step, top = 215, 150, 80, 54, 310
+    n = len(layers)
+    bottom = top + (n - 1) * step
+    stack_done = 1.8 + n * 0.25
+    for i in range(n - 1, -1, -1):
+        cy = top + i * step
+        d = f"M{cx} {cy - b}L{cx + a} {cy}L{cx} {cy + b}L{cx - a} {cy}Z"
+        delay = 1.8 + (n - 1 - i) * 0.25
+        first = i == 0
+        stroke = MARK if first else LINE
+        fill_op = 0.22 if first else max(0.05, 0.16 - i * 0.025)
+        plate = (f'<path class="o" {at(delay + 0.25)} d="{d}" fill="{stroke}" fill-opacity="{fill_op:.3f}"/>'
+                 f'<path class="draw" {at(delay)} d="{d}" fill="none" stroke="{stroke}" stroke-width="1.6" stroke-linejoin="round" pathLength="1"/>')
+        parts.append(f'<g class="pull" {at(stack_done)}>{plate}</g>' if first else plate)
 
-    focus = "; ".join(f"{k}: {v}" for k, v in CFG["focus"])
-    label = (f"Terminal session. whoami: {CFG['name']}, {CFG['tagline']}. Focus: {focus}. "
-             f"Toolbox: {', '.join(tools)}. caffeine.service {CFG['caffeine']}.")
-    return window(f"{CFG['name']}@{CFG['host']}: ~", "\n".join(parts), y + 22, label)
+    # dimension line: the whole thing is "full stack"
+    dx, y0, y1 = 38, top - b, bottom + b
+    mid = (y0 + y1) / 2
+    parts.append(f'<g class="o" {at(1.7)}><path class="ln" d="M{dx - 8} {y0}h16M{dx - 8} {y1}h16M{dx} {y0}V{mid - 48}M{dx} {mid + 48}V{y1}"/>'
+                 f'<text x="{dx}" y="{mid}" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 {dx} {mid})">full stack</text></g>')
+
+    # leader lines and notes, one per layer
+    note_x = 470
+    for i, (name, tools) in enumerate(layers):
+        cy = top + i * step
+        first = i == 0
+        x_from = cx + a + (48 if first else 8)
+        delay = stack_done + 0.5 + i * 0.14
+        color = MARK if first else LINE
+        parts.append(f'<path class="grow" {at(delay)} d="M{x_from} {cy}H{note_x - 12}" stroke="{color}" stroke-width="1.5"/>'
+                     f'<circle class="o" {at(delay + 0.3)} cx="{note_x - 12}" cy="{cy}" r="3" fill="{color}"/>')
+        letter = "ABCDEFGH"[i]
+        parts.append(f'<g class="o" {at(delay + 0.3)}>{text(note_x, cy - 2, f"{letter}. {name}", "y b" if first else "b", 15)}'
+                     f'{text(note_x, cy + 17, tools, "s")}</g>')
+
+    height = bottom + b + 44
+    parts.append(f'<g class="o" {at(stack_done + 1.6)}>{text(note_x, height - 30, "note: the layers pull apart on the site", "y")}</g>')
+
+    label = (f"Blueprint of {CFG['name']}, full-stack developer, as an exploded stack of layers. "
+             + " ".join(f"{'ABCDEFGH'[i]}, {name}: {tools}." for i, (name, tools) in enumerate(layers))
+             + " Power: caffeine, takes about 30 minutes to warm up.")
+    return sheet("\n".join(parts), height, label)
 
 
 # ---- data ------------------------------------------------------------------
@@ -229,7 +238,7 @@ def fetch(token):
         for e in r["languages"]["edges"]:
             name = e["node"]["name"]
             size, _ = langs.get(name, (0, None))
-            langs[name] = (size + e["size"], e["node"]["color"] or "#8b949e")
+            langs[name] = (size + e["size"], e["node"]["color"])
 
     cal = u["contributionsCollection"]["contributionCalendar"]
     return {
@@ -239,9 +248,9 @@ def fetch(token):
         "contributions": cal["totalContributions"],
         "weeks": [[(d["date"], LEVELS.get(d["contributionLevel"], 0)) for d in w["contributionDays"]]
                   for w in cal["weeks"]],
-        "languages": sorted(((n, s, c) for n, (s, c) in langs.items()), key=lambda x: -x[1]),
+        "languages": sorted(((n, s) for n, (s, _) in langs.items()), key=lambda x: -x[1]),
         "recent": [{"name": r["name"], "desc": r["description"] or "",
-                    "lang": (r["primaryLanguage"] or {}).get("name") or "-", "pushed": r["pushedAt"][:10]}
+                    "lang": (r["primaryLanguage"] or {}).get("name") or "mixed", "pushed": r["pushedAt"][:10]}
                    for r in repos if r["name"].lower() != CFG["login"].lower()],
     }
 
@@ -263,20 +272,18 @@ def sample():
     ago = lambda n: (today - dt.timedelta(days=n)).isoformat()
     return {
         "repos": 23, "stars": 41, "followers": 18, "contributions": 1204, "weeks": weeks,
-        "languages": [("C#", 420, "#178600"), ("TypeScript", 310, "#3178c6"), ("Dart", 260, "#00B4AB"),
-                      ("PHP", 120, "#4F5D95"), ("JavaScript", 80, "#f1e05a"), ("SCSS", 40, "#c6538c"),
-                      ("HTML", 30, "#e34c26")],
+        "languages": [("C#", 420), ("TypeScript", 310), ("Dart", 260), ("PHP", 120), ("JavaScript", 80), ("SCSS", 40), ("HTML", 30)],
         "recent": [
             {"name": "sample-mobile-app", "desc": "Sample row: a Flutter app", "lang": "Dart", "pushed": ago(0)},
             {"name": "sample-api", "desc": "Sample row: a .NET minimal API with clean architecture", "lang": "C#", "pushed": ago(4)},
             {"name": "sample-web", "desc": "Sample row: a Next.js frontend", "lang": "TypeScript", "pushed": ago(40)},
-            {"name": "sample-tools", "desc": "", "lang": "-", "pushed": ago(500)},
+            {"name": "sample-tools", "desc": "", "lang": "mixed", "pushed": ago(500)},
         ],
     }
 
 
 # ---- stats.svg -------------------------------------------------------------
-HEAT = ["#141b24", "#0e4429", "#006d32", "#26a641", "#39d353"]
+HEAT = [(LINE, 0.08), (LINE, 0.3), (LINE, 0.55), (LINE, 0.85), (MARK, 1)]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -298,36 +305,40 @@ def clip(s, n):
 
 
 def build_stats(data):
-    parts, y = [], BAR + 30
-    cols = int((W - 2 * PAD) / CH)
+    parts, y = [], PAD + 30
+    inner = W - 2 * PAD
 
-    def command(cmd):
+    def heading(title, note=""):
         nonlocal y
-        p, col = prompt(y)
-        parts.append(p + text(col, y, cmd, "w"))
-        y += LH
+        parts.append(text(PAD, y, title, "b", 18))
+        if note:
+            parts.append(text(PAD + (len(title) + 2) * CH * 18 / FS, y, note, "s"))
+        y += 20
 
     if data is None:
-        command(f"gh-stats --user {CFG['login']}")
-        parts.append(text(0, y, "waiting for the first workflow run…", "a"))
-        y += LH
-        parts.append(text(0, y, "# push this repo, or run the 'profile' workflow from the Actions tab", "d"))
-        return window(f"{CFG['name']}@{CFG['host']}: ~/stats", "\n".join(parts), y + 22,
-                      "GitHub stats: waiting for the first workflow run")
+        heading("activity survey")
+        parts.append(text(PAD, y + 10, "waiting for the first workflow run…", "y"))
+        parts.append(text(PAD, y + 32, "note: push this repo, or run the 'profile' workflow from the Actions tab", "s"))
+        return sheet("\n".join(parts), y + 60, "GitHub stats: waiting for the first workflow run")
 
-    # numbers
-    command(f"gh-stats --user {CFG['login']}")
+    # figures, boxed like a title block
+    heading("activity survey", f"github.com/{CFG['login']}")
     figures = [("repos", data["repos"]), ("stars", data["stars"]), ("followers", data["followers"]),
-               ("contributions, last 12 months", data["contributions"])]
+               ("contributions / year", data["contributions"])]
+    cell_w, cell_h = inner / len(figures), 58
+    parts.append(f'<rect x="{PAD}" y="{y}" width="{inner}" height="{cell_h}" class="ln" style="fill:{PAPER}"/>')
     for i, (label, value) in enumerate(figures):
-        parts.append(text(i * 16, y, label, "d") + text(i * 16, y + LH, f"{value:,}", "g"))
-    y += 2 * LH + GAP
+        x = PAD + i * cell_w
+        if i:
+            parts.append(f'<path class="ln" d="M{x:.1f} {y}v{cell_h}"/>')
+        parts.append(text(x + 12, y + 20, label, "s") + text(x + 12, y + 45, f"{value:,}", "y b", 20))
+    y += cell_h + 44
 
-    # contribution heatmap
-    command("git heatmap --since '1 year ago'")
+    # contribution heatmap; the busiest days get the yellow pencil
+    heading("commits", "one square a day, last 12 months")
     cell, pitch = 11, 14
     weeks = data["weeks"][-53:]
-    gx, gy = PAD, y + 4
+    gx, gy = PAD, y + 10
     last_month, last_col = None, -9
     for i, week in enumerate(weeks):
         if not week:
@@ -335,57 +346,75 @@ def build_stats(data):
         month = int(week[0][0][5:7])
         if month != last_month and i - last_col >= 3 and i <= len(weeks) - 2:
             if last_month is not None or int(week[0][0][8:10]) <= 7:
-                parts.append(f'<text x="{gx + i * pitch}" y="{gy}" class="d" style="font-size:11px">{MONTHS[month - 1]}</text>')
+                parts.append(f'<text x="{gx + i * pitch}" y="{gy}" class="s" style="font-size:11px">{MONTHS[month - 1]}</text>')
                 last_col = i
         last_month = month
         first_weekday = (dt.date.fromisoformat(week[0][0]).weekday() + 1) % 7  # Sunday = row 0
         cells = "".join(
-            f'<rect x="{gx + i * pitch}" y="{gy + 8 + (first_weekday + j) * pitch}" width="{cell}" height="{cell}" rx="2" fill="{HEAT[lvl]}"/>'
+            f'<rect x="{gx + i * pitch}" y="{gy + 8 + (first_weekday + j) * pitch}" width="{cell}" height="{cell}" '
+            f'fill="{HEAT[lvl][0]}" fill-opacity="{HEAT[lvl][1]}"/>'
             for j, (_, lvl) in enumerate(week))
-        parts.append(f'<g class="o" style="animation-delay:{i * 0.018:.2f}s">{cells}</g>')
-    y = gy + 8 + 7 * pitch + LH + GAP - 6
+        parts.append(f'<g class="o" {at(i * 0.018)}>{cells}</g>')
+    y = gy + 8 + 7 * pitch + 46
 
     # languages
     hidden = {h.lower() for h in CFG.get("hide_languages", [])}
     langs = [l for l in data["languages"] if l[0].lower() not in hidden]
-    total = sum(s for _, s, _ in langs)
+    total = sum(s for _, s in langs)
     if total:
-        command("tokei ~/repos --sort bytes")
-        bar_x, bar_max = PAD + 14 * CH, 46 * CH
-        for name, size, color in langs[:CFG.get("max_languages", 6)]:
+        heading("materials", "languages by bytes of code")
+        y += 6
+        bar_x, bar_max = PAD + 15 * CH, 52 * CH
+        for name, size in langs[:CFG.get("max_languages", 6)]:
             pct = size / total
-            parts.append(text(0, y, clip(name, 13)))
-            parts.append(f'<rect x="{bar_x:.1f}" y="{y - 11}" width="{bar_max:.1f}" height="11" rx="2" fill="#141b24"/>')
-            parts.append(f'<rect x="{bar_x:.1f}" y="{y - 11}" width="{max(3, bar_max * pct):.1f}" height="11" rx="2" fill="{color}"/>')
-            parts.append(text(62, y, f"{pct * 100:5.1f}%", "d"))
-            y += LH
-        y += GAP
+            parts.append(text(PAD, y + 10, clip(name, 13)))
+            parts.append(f'<rect x="{bar_x:.1f}" y="{y}" width="{bar_max:.1f}" height="12" class="ln" stroke-opacity=".45"/>')
+            parts.append(f'<rect x="{bar_x:.1f}" y="{y}" width="{max(3, bar_max * pct):.1f}" height="12" fill="{LINE}"/>')
+            parts.append(text(bar_x + bar_max + 12, y + 10, f"{pct * 100:5.1f}%", "s"))
+            y += 24
+        y += 38
 
-    # recently pushed repos
+    # recently pushed repos, as a parts list
     recent = data["recent"][:CFG.get("max_repos", 4)]
     if recent:
-        command(f"ls -t ~/repos | head -{len(recent)}")
-        for r in recent:
-            parts.append(text(0, y, clip(r["name"], 23), "c") + text(25, y, clip(r["lang"], 11), "m")
-                         + text(38, y, clip(r["desc"], cols - 38 - 10), "d")
-                         + text(cols - 9, y, f"{age(r['pushed']):>9}", "d"))
-            y += LH
-        y += GAP
+        heading("parts list", "most recently pushed")
+        cols = [("no.", 5), ("part", 26), ("material", 13), ("revised", 10), ("description", 0)]
+        xs, x = [], PAD
+        for _, width in cols:
+            xs.append(x)
+            x += width * CH
+        row_h = 26
+        table_h = row_h * (len(recent) + 1)
+        parts.append(f'<rect x="{PAD}" y="{y}" width="{inner}" height="{table_h}" class="ln" style="fill:{PAPER}"/>')
+        parts.append(f'<path class="ln" d="M{PAD} {y + row_h}h{inner}"/>')
+        for cx in xs[1:]:
+            parts.append(f'<path class="ln" stroke-opacity=".5" d="M{cx:.1f} {y}v{table_h}"/>')
+        for (label, _), cx in zip(cols, xs):
+            parts.append(text(cx + 8, y + 17, label, "s"))
+        desc_chars = int((PAD + inner - xs[4]) / CH) - 2
+        for i, r in enumerate(recent):
+            ry = y + row_h * (i + 1)
+            if i:
+                parts.append(f'<path class="ln" stroke-opacity=".3" d="M{PAD} {ry}h{inner}"/>')
+            parts.append(text(xs[0] + 8, ry + 17, str(i + 1), "s") + text(xs[1] + 8, ry + 17, clip(r["name"], 24), "y")
+                         + text(xs[2] + 8, ry + 17, clip(r["lang"], 11)) + text(xs[3] + 8, ry + 17, age(r["pushed"]))
+                         + text(xs[4] + 8, ry + 17, clip(r["desc"], desc_chars), "s"))
+        y += table_h + 30
 
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    parts.append(text(0, y, f"# refreshed {stamp} by a GitHub Action in this repo, no third-party stat servers", "d"))
+    parts.append(text(PAD, y, f"rev. {stamp}, redrawn daily by a workflow in this repo", "s"))
 
-    top = ", ".join(f"{n} {s / total * 100:.0f}%" for n, s, _ in langs[:5]) if total else "none yet"
+    top = ", ".join(f"{n} {s / total * 100:.0f}%" for n, s in langs[:5]) if total else "none yet"
     label = (f"GitHub stats for {CFG['login']}: {data['repos']} public repos, {data['stars']} stars, "
              f"{data['followers']} followers, {data['contributions']} contributions in the last 12 months. "
              f"Top languages: {top}.")
-    return window(f"{CFG['name']}@{CFG['host']}: ~/stats", "\n".join(parts), y + 22, label)
+    return sheet("\n".join(parts), y + 26, label)
 
 
 def main():
     ASSETS.mkdir(exist_ok=True)
-    (ASSETS / "terminal.svg").write_text(build_terminal(), encoding="utf-8", newline="\n")
-    print("wrote assets/terminal.svg")
+    (ASSETS / "blueprint.svg").write_text(build_blueprint(), encoding="utf-8", newline="\n")
+    print("wrote assets/blueprint.svg")
 
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     stats_path = ASSETS / "stats.svg"
