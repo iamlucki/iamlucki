@@ -216,6 +216,8 @@ def fetch(token):
 
     langs = {}
     for r in repos:
+        if r["name"].lower() == CFG["login"].lower():
+            continue  # this repo's own build script shouldn't count as "my languages"
         for e in r["languages"]["edges"]:
             name = e["node"]["name"]
             size, _ = langs.get(name, (0, None))
