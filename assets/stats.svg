@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 578" width="840" height="578" role="img" aria-label="GitHub stats for iamlucki: 2 public repos, 0 stars, 1 followers, 33 contributions in the last 12 months. Top languages: HTML 100%.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 626" width="840" height="626" role="img" aria-label="GitHub stats for iamlucki: 2 public repos, 0 stars, 1 followers, 33 contributions in the last 12 months. Top languages: JavaScript 41%, CSS 33%, HTML 26%.">
 <style>
 text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;fill:#dbe9f6;white-space:pre}
 .s{fill:#a9c3dc}.y{fill:#ffd166}.b{font-weight:600}
@@ -21,9 +21,9 @@ text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberatio
 }
 </style>
 <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#dbe9f6" stroke-opacity=".13"/></pattern></defs>
-<rect width="840" height="578" rx="6" fill="#0f4c81"/>
-<rect width="840" height="578" rx="6" fill="url(#g)"/>
-<rect x="8" y="8" width="824" height="562" class="ln" stroke-width="2"/>
+<rect width="840" height="626" rx="6" fill="#0f4c81"/>
+<rect width="840" height="626" rx="6" fill="url(#g)"/>
+<rect x="8" y="8" width="824" height="610" class="ln" stroke-width="2"/>
 <text x="28.0" y="58" class="b" style="font-size:18px" textLength="162.0">activity survey</text>
 <text x="211.6" y="58" class="s" textLength="148.2">github.com/iamlucki</text>
 <rect x="28" y="78" width="784" height="58" class="ln" style="fill:#0f4c81"/>
@@ -100,26 +100,34 @@ text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberatio
 <g class="o" style="animation-delay:0.88s"><rect x="714" y="218" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="714" y="232" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="714" y="246" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="714" y="260" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="714" y="274" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="714" y="288" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="714" y="302" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/></g>
 <g class="o" style="animation-delay:0.90s"><rect x="728" y="218" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="728" y="232" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="728" y="246" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="728" y="260" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="728" y="274" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="728" y="288" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="728" y="302" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/></g>
 <g class="o" style="animation-delay:0.92s"><rect x="742" y="218" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="742" y="232" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="742" y="246" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="742" y="260" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="742" y="274" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/><rect x="742" y="288" width="11" height="11" fill="#ffd166" fill-opacity="1"/><rect x="742" y="302" width="11" height="11" fill="#dbe9f6" fill-opacity="0.55"/></g>
-<g class="o" style="animation-delay:0.94s"><rect x="756" y="218" width="11" height="11" fill="#ffd166" fill-opacity="1"/></g>
+<g class="o" style="animation-delay:0.94s"><rect x="756" y="218" width="11" height="11" fill="#ffd166" fill-opacity="1"/><rect x="756" y="232" width="11" height="11" fill="#dbe9f6" fill-opacity="0.08"/></g>
 <text x="28.0" y="362" class="b" style="font-size:18px" textLength="97.2">materials</text>
 <text x="146.8" y="362" class="s" textLength="202.8">languages by bytes of code</text>
-<text x="28.0" y="398" textLength="31.2">HTML</text>
+<text x="28.0" y="398" textLength="78.0">JavaScript</text>
 <rect x="145.0" y="388" width="405.6" height="12" class="ln" stroke-opacity=".45"/>
-<rect x="145.0" y="388" width="405.6" height="12" fill="#dbe9f6"/>
-<text x="562.6" y="398" class="s" textLength="46.8">100.0%</text>
-<text x="28.0" y="450" class="b" style="font-size:18px" textLength="108.0">parts list</text>
-<text x="157.6" y="450" class="s" textLength="156.0">most recently pushed</text>
-<rect x="28" y="470" width="784" height="52" class="ln" style="fill:#0f4c81"/>
-<path class="ln" d="M28 496h784"/>
-<path class="ln" stroke-opacity=".5" d="M67.0 470v52"/>
-<path class="ln" stroke-opacity=".5" d="M269.8 470v52"/>
-<path class="ln" stroke-opacity=".5" d="M371.2 470v52"/>
-<path class="ln" stroke-opacity=".5" d="M449.2 470v52"/>
-<text x="36.0" y="487" class="s" textLength="23.4">no.</text>
-<text x="75.0" y="487" class="s" textLength="31.2">part</text>
-<text x="277.8" y="487" class="s" textLength="62.4">material</text>
-<text x="379.2" y="487" class="s" textLength="54.6">revised</text>
-<text x="457.2" y="487" class="s" textLength="85.8">description</text>
-<text x="36.0" y="513" class="s" textLength="7.8">1</text><text x="75.0" y="513" class="y" textLength="140.4">iamlucki.github.io</text><text x="277.8" y="513" textLength="31.2">HTML</text><text x="379.2" y="513" textLength="39.0">today</text><text x="457.2" y="513" class="s" textLength="148.2">Window to the world</text>
-<text x="28.0" y="552" class="s" textLength="444.6">rev. 2026-12-06, redrawn daily by a workflow in this repo</text>
+<rect x="145.0" y="388" width="167.0" height="12" fill="#dbe9f6"/>
+<text x="570.4" y="398" class="s" textLength="39.0">41.2%</text>
+<text x="28.0" y="422" textLength="23.4">CSS</text>
+<rect x="145.0" y="412" width="405.6" height="12" class="ln" stroke-opacity=".45"/>
+<rect x="145.0" y="412" width="133.6" height="12" fill="#dbe9f6"/>
+<text x="570.4" y="422" class="s" textLength="39.0">32.9%</text>
+<text x="28.0" y="446" textLength="31.2">HTML</text>
+<rect x="145.0" y="436" width="405.6" height="12" class="ln" stroke-opacity=".45"/>
+<rect x="145.0" y="436" width="105.1" height="12" fill="#dbe9f6"/>
+<text x="570.4" y="446" class="s" textLength="39.0">25.9%</text>
+<text x="28.0" y="498" class="b" style="font-size:18px" textLength="108.0">parts list</text>
+<text x="157.6" y="498" class="s" textLength="156.0">most recently pushed</text>
+<rect x="28" y="518" width="784" height="52" class="ln" style="fill:#0f4c81"/>
+<path class="ln" d="M28 544h784"/>
+<path class="ln" stroke-opacity=".5" d="M67.0 518v52"/>
+<path class="ln" stroke-opacity=".5" d="M269.8 518v52"/>
+<path class="ln" stroke-opacity=".5" d="M371.2 518v52"/>
+<path class="ln" stroke-opacity=".5" d="M449.2 518v52"/>
+<text x="36.0" y="535" class="s" textLength="23.4">no.</text>
+<text x="75.0" y="535" class="s" textLength="31.2">part</text>
+<text x="277.8" y="535" class="s" textLength="62.4">material</text>
+<text x="379.2" y="535" class="s" textLength="54.6">revised</text>
+<text x="457.2" y="535" class="s" textLength="85.8">description</text>
+<text x="36.0" y="561" class="s" textLength="7.8">1</text><text x="75.0" y="561" class="y" textLength="140.4">iamlucki.github.io</text><text x="277.8" y="561" textLength="78.0">JavaScript</text><text x="379.2" y="561" textLength="46.8">1d ago</text><text x="457.2" y="561" class="s" textLength="148.2">Window to the world</text>
+<text x="28.0" y="600" class="s" textLength="444.6">rev. 2026-12-07, redrawn daily by a workflow in this repo</text>
 </svg>
